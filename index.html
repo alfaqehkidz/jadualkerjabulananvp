@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadual Kerja Bulanan Staff Al-Faqeh Kidz VP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff5f5;
+            color: #4a0d16;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fecdd3;
+            border-radius: 9999px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Print styles for clean monthly schedule export */
+        @media print {
+            body {
+                background-color: white !important;
+                font-size: 11px !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .slide-card {
+                display: block !important;
+                break-inside: avoid;
+                border: 1px solid #e4e4e7 !important;
+                margin-bottom: 12px !important;
+            }
+            input, textarea {
+                border: none !important;
+                background: transparent !important;
+                padding: 2px 0 !important;
+                font-weight: 500 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-24 antialiased">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-rose-200/80 sticky top-0 z-30 no-print">
+        <div class="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-[#800020] flex items-center justify-center text-white font-semibold text-xs tracking-wider shadow-xs">
+                    AFK
+                </div>
+                <div>
+                    <h1 class="font-semibold text-[#66001a] text-sm sm:text-base tracking-tight leading-none">Jadual Kerja Bulanan Staff</h1>
+                    <p class="text-[11px] text-rose-700/70 mt-0.5">Al-Faqeh Kidz VP</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-1.5">
+                <button onclick="openSheetsModal()" id="sheetsHeaderBtn" class="px-3 py-1.5 rounded-lg hover:bg-rose-50 text-rose-900/80 transition flex items-center gap-1.5 text-xs font-medium" title="Sambung Google Sheets">
+                    <span id="sheetsDot" class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>
+                    <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
+                    <span>Sheets</span>
+                </button>
+                <button onclick="openStaffModal()" class="px-3 py-1.5 rounded-lg hover:bg-rose-50 text-rose-900/80 transition flex items-center gap-1.5 text-xs font-medium" title="Urus Senarai Staf">
+                    <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                    <span>Staf</span>
+                </button>
+                <button onclick="openShareModal()" class="px-3 py-1.5 rounded-lg bg-rose-100/80 hover:bg-rose-200/80 text-[#800020] transition flex items-center gap-1.5 text-xs font-medium" title="Salin ke WhatsApp / Cetak">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                    <span>Kongsi</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Print Header (Only visible when printing) -->
+    <div class="hidden print-only max-w-2xl mx-auto px-4 pt-4 pb-3 border-b border-rose-300 mb-4">
+        <div class="flex justify-between items-end">
+            <div>
+                <h1 class="text-lg font-bold text-[#66001a] tracking-tight">JADUAL KERJA BULANAN STAFF</h1>
+                <p class="text-xs text-rose-800">Al-Faqeh Kidz VP</p>
+            </div>
+            <div class="text-right">
+                <span class="text-[10px] text-rose-400 uppercase tracking-widest">Bulan</span>
+                <p id="printMonthTitle" class="text-base font-semibold text-[#66001a]">Disember 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto px-4 pt-6 space-y-5">
+
+        <!-- Action Bar & Month Selector -->
+        <div class="bg-white p-4 rounded-xl border border-rose-200/80 space-y-4 no-print shadow-2xs">
+            <!-- Month Navigation -->
+            <div class="flex items-center justify-between">
+                <button onclick="changeMonth(-1)" class="w-9 h-9 rounded-lg hover:bg-rose-50 border border-rose-200/80 flex items-center justify-center text-[#800020] transition active:scale-95" aria-label="Bulan Sebelumnya">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                
+                <div class="text-center">
+                    <span id="currentMonthDisplay" class="font-semibold text-[#66001a] text-base tracking-tight">Disember 2026</span>
+                    <div id="statusBadge" class="text-[11px] text-rose-700/70 flex items-center justify-center gap-1.5 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Tersimpan
+                    </div>
+                </div>
+
+                <button onclick="changeMonth(1)" class="w-9 h-9 rounded-lg hover:bg-rose-50 border border-rose-200/80 flex items-center justify-center text-[#800020] transition active:scale-95" aria-label="Bulan Seterusnya">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Save & Quick Tools Row -->
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-rose-100">
+                <button id="saveBtn" onclick="saveCurrentSchedule(true)" class="flex-1 sm:flex-none bg-[#800020] hover:bg-[#66001a] active:scale-[0.99] text-white font-medium py-2 px-4 rounded-lg transition flex items-center justify-center gap-1.5 text-xs">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                    <span>Simpan</span>
+                </button>
+
+                <button onclick="copyFromPreviousMonth()" class="flex-1 sm:flex-none bg-rose-50/60 hover:bg-rose-100/70 text-[#66001a] border border-rose-200/80 font-medium py-2 px-3 rounded-lg text-xs transition flex items-center justify-center gap-1.5" title="Salin jadual dari bulan sebelumnya">
+                    <i data-lucide="copy" class="w-3.5 h-3.5 text-rose-600"></i>
+                    <span>Salin Bulan Lepas</span>
+                </button>
+
+                <button onclick="rotateStaffPrompt()" class="flex-1 sm:flex-none bg-rose-50/60 hover:bg-rose-100/70 text-[#66001a] border border-rose-200/80 font-medium py-2 px-3 rounded-lg text-xs transition flex items-center justify-center gap-1.5" title="Auto-gilir nama staf">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-rose-600"></i>
+                    <span>Auto-Gilir</span>
+                </button>
+
+                <button onclick="clearCurrentMonthPrompt()" class="flex-1 sm:flex-none bg-white hover:bg-rose-100/60 text-rose-700 border border-rose-200 hover:border-rose-300 font-medium py-2 px-3 rounded-lg text-xs transition flex items-center justify-center gap-1.5" title="Kosongkan semua data bulan ini">
+                    <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                    <span>Kosongkan</span>
+                </button>
+            </div>
+
+            <!-- Staff Quick Chips Helper -->
+            <div class="pt-2 border-t border-rose-100">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] text-rose-800/70">Klik kotak tugasan, kemudian pilih nama staf:</span>
+                    <button onclick="openStaffModal()" class="text-[11px] font-medium text-[#800020] hover:text-[#66001a] underline underline-offset-2">Urus Staf</button>
+                </div>
+                <div id="staffQuickChips" class="flex flex-wrap gap-1.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide Navigation Tabs (1 - 4) -->
+        <div class="bg-white p-2 rounded-xl border border-rose-200/80 shadow-2xs no-print">
+            <div class="flex items-center justify-between gap-1.5">
+                <button type="button" onclick="prevSlide()" id="prevSlideBtn" class="w-8 h-8 rounded-lg hover:bg-rose-50 disabled:opacity-35 disabled:pointer-events-none flex items-center justify-center text-[#800020] shrink-0 transition" aria-label="Slide Sebelumnya">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+
+                <div id="slideTabsContainer" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    <!-- Slide tabs 1..4 rendered dynamically -->
+                </div>
+
+                <button type="button" onclick="nextSlide()" id="nextSlideBtn" class="w-8 h-8 rounded-lg hover:bg-rose-50 disabled:opacity-35 disabled:pointer-events-none flex items-center justify-center text-[#800020] shrink-0 transition" aria-label="Slide Seterusnya">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Schedule Sections Slider Container -->
+        <div id="scheduleSliderWrapper" class="relative overflow-hidden">
+            <div id="scheduleContainer" class="transition-all duration-200">
+                <!-- Active slide card will be injected here via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Bottom Slide Dots & Swipe Hint -->
+        <div class="flex flex-col items-center justify-center gap-1.5 pt-1 no-print">
+            <div id="slideDotsContainer" class="flex items-center gap-2"></div>
+            <span class="text-[11px] text-rose-700/60">Leret (swipe) ke kiri/kanan atau pilih tab 1–4 di atas</span>
+        </div>
+
+    </main>
+
+    <!-- Modal: Urus Senarai Staf -->
+    <div id="staffModal" class="fixed inset-0 bg-[#4a0d16]/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-xl max-w-md w-full p-5 border border-rose-200">
+            <div class="flex items-center justify-between pb-3 border-b border-rose-100">
+                <h3 class="font-semibold text-[#66001a] text-base">Senarai Staf Villa Putra</h3>
+                <button onclick="closeStaffModal()" class="p-1 rounded-lg hover:bg-rose-50 text-rose-400 hover:text-[#800020]">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            
+            <div class="mt-4 space-y-3">
+                <form onsubmit="addNewStaff(event)" class="flex gap-2">
+                    <input type="text" id="newStaffInput" placeholder="Nama staf baru..." class="flex-1 px-3 py-2 rounded-lg border border-rose-200 text-sm text-[#4a0d16] focus:outline-none focus:border-[#800020] transition" required>
+                    <button type="submit" class="bg-[#800020] hover:bg-[#66001a] text-white font-medium px-4 py-2 rounded-lg text-xs transition">
+                        Tambah
+                    </button>
+                </form>
+
+                <div class="max-h-60 overflow-y-auto divide-y divide-rose-100 border border-rose-100 rounded-lg" id="staffListContainer">
+                    <!-- Staff items -->
+                </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-rose-100 flex justify-end">
+                <button onclick="closeStaffModal()" class="bg-rose-100/80 hover:bg-rose-200 text-[#800020] font-medium px-4 py-1.5 rounded-lg text-xs transition">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Sambungan Google Sheets -->
+    <div id="sheetsModal" class="fixed inset-0 bg-[#4a0d16]/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-xl max-w-lg w-full p-5 border border-rose-200 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-rose-100">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="sheet" class="w-4 h-4 text-[#800020]"></i>
+                    <h3 class="font-semibold text-[#66001a] text-base">Sambung Google Sheets</h3>
+                </div>
+                <button onclick="closeSheetsModal()" class="p-1 rounded-lg hover:bg-rose-50 text-rose-400 hover:text-[#800020]">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            
+            <div class="mt-4 space-y-4">
+                <!-- URL Input -->
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-medium text-[#66001a]">Google Apps Script Web App URL</label>
+                    <input type="url" id="sheetsUrlInput" placeholder="https://script.google.com/macros/s/..." class="w-full px-3 py-2 rounded-lg border border-rose-200 text-xs text-[#4a0d16] focus:outline-none focus:border-[#800020] transition">
+                    <p class="text-[11px] text-rose-700/70">Setiap kali anda menekan butang <strong>Simpan</strong>, data akan dihantar terus ke Google Sheets.</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="saveSheetsUrl()" class="bg-[#800020] hover:bg-[#66001a] text-white font-medium px-4 py-2 rounded-lg text-xs transition flex items-center gap-1.5">
+                        <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                        <span>Simpan URL</span>
+                    </button>
+                    <button onclick="syncFromGoogleSheets()" class="bg-rose-50/70 hover:bg-rose-100 text-[#66001a] border border-rose-200 font-medium px-3.5 py-2 rounded-lg text-xs transition flex items-center gap-1.5">
+                        <i data-lucide="cloud-download" class="w-3.5 h-3.5 text-rose-600"></i>
+                        <span>Tarik Data Dari Sheets</span>
+                    </button>
+                    <button onclick="pushAllToGoogleSheets()" class="bg-rose-50/70 hover:bg-rose-100 text-[#66001a] border border-rose-200 font-medium px-3.5 py-2 rounded-lg text-xs transition flex items-center gap-1.5">
+                        <i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-rose-600"></i>
+                        <span>Hantar Semua Bulan</span>
+                    </button>
+                </div>
+
+                <!-- Setup Guide Accordion / Box -->
+                <div class="bg-rose-50/60 border border-rose-200/80 rounded-lg p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-[#66001a]">Cara Setup Google Sheets (1 Minit):</span>
+                        <button onclick="copyAppsScriptCode()" class="text-[11px] font-medium text-[#800020] hover:text-[#66001a] bg-white border border-rose-200 px-2.5 py-1 rounded-md flex items-center gap-1 transition">
+                            <i data-lucide="copy" class="w-3 h-3"></i>
+                            <span>Salin Kod Skrip</span>
+                        </button>
+                    </div>
+                    <ol class="text-[11px] text-rose-900/80 space-y-1 list-decimal list-inside leading-relaxed">
+                        <li>Buka <strong>Google Sheets</strong> baru, klik menu <strong>Extensions &gt; Apps Script</strong>.</li>
+                        <li>Padam kod asal dan tampal (<em>paste</em>) kod skrip di bawah.</li>
+                        <li>Klik <strong>Deploy &gt; New deployment</strong> &gt; pilih jenis <strong>Web app</strong>.</li>
+                        <li>Set <em>Execute as</em>: <strong>Me</strong>, dan <em>Who has access</em>: <strong>Anyone</strong>.</li>
+                        <li>Klik <strong>Deploy</strong>, salin <strong>Web app URL</strong>, dan tampal di ruangan atas.</li>
+                    </ol>
+                    <textarea id="appsScriptCode" rows="5" readonly class="w-full p-2.5 rounded-md bg-[#4a0d16] text-rose-50 text-[10px] font-mono focus:outline-none"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Kongsi / WhatsApp / Cetak -->
+    <div id="shareModal" class="fixed inset-0 bg-[#4a0d16]/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-xl max-w-lg w-full p-5 border border-rose-200">
+            <div class="flex items-center justify-between pb-3 border-b border-rose-100">
+                <h3 class="font-semibold text-[#66001a] text-base">Kongsi & Cetak Jadual</h3>
+                <button onclick="closeShareModal()" class="p-1 rounded-lg hover:bg-rose-50 text-rose-400 hover:text-[#800020]">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            
+            <div class="mt-4 space-y-3">
+                <p class="text-xs text-rose-800/70">Salin teks di bawah untuk dihantar ke WhatsApp atau cetak sebagai PDF.</p>
+                
+                <textarea id="whatsappPreview" rows="10" readonly class="w-full p-3 rounded-lg bg-rose-50/50 border border-rose-200 text-xs font-mono text-[#4a0d16] focus:outline-none"></textarea>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="copyWhatsAppText()" class="bg-[#800020] hover:bg-[#66001a] text-white font-medium py-2.5 px-4 rounded-lg text-xs transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Salin Teks</span>
+                    </button>
+                    <button onclick="window.print()" class="bg-rose-50/70 hover:bg-rose-100 text-[#66001a] border border-rose-200 font-medium py-2.5 px-4 rounded-lg text-xs transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="printer" class="w-3.5 h-3.5 text-rose-600"></i>
+                        <span>Cetak / PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 bg-[#4a0d16]/40 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-xl max-w-sm w-full p-5 border border-rose-200">
+            <h3 id="confirmTitle" class="font-semibold text-[#66001a] text-sm mb-1.5">Pengesahan</h3>
+            <p id="confirmMessage" class="text-xs text-rose-800/80 leading-relaxed mb-4">Adakah anda pasti?</p>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeConfirmModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium text-rose-700 hover:bg-rose-50 transition">Batal</button>
+                <button id="confirmYesBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-[#800020] hover:bg-[#66001a] text-white transition">Teruskan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#66001a] text-white px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-200 z-50 no-print shadow-md">
+        <span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>
+        <span id="toastMessage">Berjaya disimpan!</span>
+    </div>
+
+    <script>
+        // --- 1. DATA STRUKTUR & KONFIGURASI ---
+        const MALAY_MONTHS = [
+            "Januari", "Februari", "Mac", "April", "Mei", "Jun",
+            "Julai", "Ogos", "September", "Oktober", "November", "Disember"
+        ];
+
+        const DEFAULT_STAFF = ["Mimi", "Syaza", "Farhanna", "Balqis", "Laila", "Hanis", "Zulaikha"];
+
+        const SCHEDULE_TEMPLATE = [
+            {
+                id: "kelas",
+                title: "Jadual Kelas",
+                icon: "📚",
+                fields: [
+                    { id: "kelas_4_abu_bakar", label: "Kelas 4 Abu Bakar", type: "text" },
+                    { id: "kelas_5_ali", label: "Kelas 5 Ali Abi Talib", type: "text" },
+                    { id: "kelas_5_uthman", label: "Kelas 5 Uthman Affan", type: "text" },
+                    { id: "kelas_6_umar", label: "Kelas 6 Umar Al Khattab", type: "text" }
+                ]
+            },
+            {
+                id: "pagi",
+                title: "Jadual Pagi",
+                icon: "🌅",
+                fields: [
+                    { id: "pagi_masak_nasi", label: "Masak Nasi", type: "text" },
+                    { id: "pagi_sapu_gelongsor", label: "Sapu Depan Area Gelongsor", type: "text" },
+                    { id: "pagi_makan", label: "Makan Pagi", type: "text" },
+                    { id: "pagi_basuh_pinggan", label: "Basuh Pinggan Pagi", type: "text" },
+                    { id: "pagi_sapu_mop_1", label: "Sapu & Mop (Isnin, Selasa, Rabu)", type: "text" },
+                    { id: "pagi_sapu_mop_2", label: "Sapu & Mop (Khamis, Jumaat)", type: "text" },
+                    { id: "pagi_ambil_kafa", label: "Ambil KAFA", type: "text" },
+                    { id: "pagi_susun_1", label: "Susun Budak 1", type: "text" },
+                    { id: "pagi_susun_2", label: "Susun Budak 2", type: "text" },
+                    { id: "pagi_singki_1", label: "Jaga Singki 1", type: "text" },
+                    { id: "pagi_singki_2", label: "Jaga Singki 2", type: "text" },
+                    { id: "pagi_nota", label: "Nota / Catatan Pagi", type: "textarea", placeholder: "Catatan pagi..." }
+                ]
+            },
+            {
+                id: "tengahari",
+                title: "Jadual Tengahari",
+                icon: "☀️",
+                fields: [
+                    { id: "tgh_hidang", label: "Hidang Makan", type: "text" },
+                    { id: "tgh_singki", label: "Jaga Singki", type: "text" },
+                    { id: "tgh_susun_budak", label: "Susun Budak", type: "text" },
+                    { id: "tgh_pantau_budak", label: "Pantau Budak", type: "text" },
+                    { id: "tgh_susun_pvc", label: "Susun PVC", type: "text" },
+                    { id: "tgh_sapu_mop", label: "Sapu & Mop", type: "text" },
+                    { id: "tgh_basuh_pinggan", label: "Basuh Pinggan", type: "text" },
+                    { id: "tgh_jaga_depan", label: "Jaga Depan", type: "text" },
+                    { id: "tgh_susun_beg", label: "Susun Beg Tengahari", type: "text" },
+                    { id: "tgh_nota", label: "Nota / Catatan Tengahari", type: "textarea", placeholder: "Catatan tengahari..." }
+                ]
+            },
+            {
+                id: "petang",
+                title: "Jadual Petang",
+                icon: "🌙",
+                fields: [
+                    { id: "ptg_susun_pvc", label: "Susun PVC", type: "text" },
+                    { id: "ptg_lipat_selimut", label: "Lipat Selimut", type: "text" },
+                    { id: "ptg_mandi", label: "Mandi", type: "text" },
+                    { id: "ptg_tukar_baju", label: "Tukar Baju", type: "text" },
+                    { id: "ptg_jaga_depan", label: "Jaga Depan", type: "text" },
+                    { id: "ptg_hidang_makan", label: "Hidang Makan Petang", type: "text" },
+                    { id: "ptg_sapu_mop", label: "Sapu & Mop", type: "text" },
+                    { id: "ptg_basuh_toilet", label: "Basuh Toilet", type: "text" },
+                    { id: "ptg_basuh_pinggan", label: "Basuh Pinggan Petang & Buang Sampah", type: "text" },
+                    { id: "ptg_solat_asar", label: "Handle Solat Asar Budak2", type: "text" },
+                    { id: "ptg_nota", label: "Nota / Catatan Petang", type: "textarea", placeholder: "Catatan petang..." }
+                ]
+            }
+        ];
+
+        // --- 2. STATE PENGURUSAN ---
+        const todayDate = new Date();
+        let currentYear = todayDate.getFullYear();
+        let currentMonth = todayDate.getMonth();
+        let staffList = [];
+        let allSchedules = {};
+        let currentSlideIndex = 0;
+        let lastFocusedInput = null;
+        let hasUnsavedChanges = false;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const STORAGE_KEY_STAFF = "alfaqeh_vp_staff_v1";
+        const STORAGE_KEY_SCHEDULES = "alfaqeh_vp_schedules_v1";
+        const STORAGE_KEY_SHEETS_URL = "alfaqeh_vp_sheets_url_v1";
+        const DEFAULT_SHEETS_URL = "https://script.google.com/macros/s/AKfycbydWc8LaKbX9qrevk5LNEaQ1zGVlKW_wNkkEBahAsfpJCIt-5QjKJIGqFO-ckhmGvqY/exec";
+        let sheetsWebhookUrl = DEFAULT_SHEETS_URL;
+
+        const APPS_SCRIPT_TEMPLATE = `function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("DB_JSON");
+  if (!sheet) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok", data: null }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  var raw = sheet.getRange("A1").getValue();
+  var parsed = raw ? JSON.parse(raw) : null;
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok", data: parsed }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var payload = JSON.parse(e.postData.contents);
+
+  var dbSheet = ss.getSheetByName("DB_JSON") || ss.insertSheet("DB_JSON");
+  dbSheet.getRange("A1").setValue(JSON.stringify({
+    schedules: payload.allSchedules || {},
+    staff: payload.staffList || []
+  }));
+  dbSheet.hideSheet();
+
+  var tabName = payload.monthTitle || payload.monthKey;
+  var monthSheet = ss.getSheetByName(tabName) || ss.insertSheet(tabName);
+  monthSheet.clear();
+
+  var rows = [["Bahagian", "Tugasan", "Nama Staf"]];
+  (payload.rows || []).forEach(function(item) {
+    rows.push([item.section, item.task, item.staff]);
+  });
+
+  monthSheet.getRange(1, 1, rows.length, 3).setValues(rows);
+  monthSheet.getRange(1, 1, 1, 3).setFontWeight("bold").setBackground("#f4f4f5");
+  monthSheet.autoResizeColumns(1, 3);
+
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+        function getMonthKey(year = currentYear, month = currentMonth) {
+            return `${year}-${String(month + 1).padStart(2, "0")}`;
+        }
+
+        function getFormattedMonthTitle(year = currentYear, month = currentMonth) {
+            return `${MALAY_MONTHS[month]} ${year}`;
+        }
+
+        // --- 3. INISIALISASI ---
+        function initApp() {
+            const savedStaff = localStorage.getItem(STORAGE_KEY_STAFF);
+            staffList = savedStaff ? JSON.parse(savedStaff) : [...DEFAULT_STAFF];
+
+            const savedSchedules = localStorage.getItem(STORAGE_KEY_SCHEDULES);
+            allSchedules = savedSchedules ? JSON.parse(savedSchedules) : {};
+
+            const savedUrl = localStorage.getItem(STORAGE_KEY_SHEETS_URL);
+            sheetsWebhookUrl = savedUrl || DEFAULT_SHEETS_URL;
+            localStorage.setItem(STORAGE_KEY_SHEETS_URL, sheetsWebhookUrl);
+            updateSheetsIndicator();
+
+            setupSwipeListeners();
+            renderStaffQuickChips();
+            renderMonthView();
+            lucide.createIcons();
+
+            // Jika sudah sambung Google Sheets, tarik data terkini secara automatik
+            if (sheetsWebhookUrl) {
+                syncFromGoogleSheets(true);
+            }
+        }
+// ... existing code ... -->
+        // --- 4. PAPARAN JADUAL BULANAN (SLIDE KE TEPI) ---
+        function renderSlideControls() {
+            const tabsContainer = document.getElementById("slideTabsContainer");
+            const dotsContainer = document.getElementById("slideDotsContainer");
+            const prevBtn = document.getElementById("prevSlideBtn");
+            const nextBtn = document.getElementById("nextSlideBtn");
+
+            if (!tabsContainer) return;
+
+            tabsContainer.innerHTML = "";
+            dotsContainer.innerHTML = "";
+
+            SCHEDULE_TEMPLATE.forEach((section, idx) => {
+                const isActive = idx === currentSlideIndex;
+                const shortLabel = section.title.replace("Jadual ", "");
+
+                // Tab Button (1. Kelas, 2. Pagi, 3. Tengahari, 4. Petang)
+                const tabBtn = document.createElement("button");
+                tabBtn.type = "button";
+                tabBtn.onclick = () => goToSlide(idx);
+                tabBtn.className = isActive
+                    ? "flex-1 min-w-[78px] py-2 px-2.5 rounded-lg bg-[#800020] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition shadow-2xs"
+                    : "flex-1 min-w-[78px] py-2 px-2.5 rounded-lg bg-rose-50/60 hover:bg-rose-100/70 text-[#66001a] text-xs font-medium flex items-center justify-center gap-1.5 transition";
+                tabBtn.innerHTML = `
+                    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-bold ${isActive ? 'bg-white/20 text-white' : 'bg-rose-200/80 text-[#800020]'}">${idx + 1}</span>
+                    <span class="truncate">${shortLabel}</span>
+                `;
+                tabsContainer.appendChild(tabBtn);
+
+                // Bottom Dot Indicator
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.onclick = () => goToSlide(idx);
+                dot.ariaLabel = `Slide ${idx + 1}: ${section.title}`;
+                dot.className = isActive
+                    ? "h-2 w-6 rounded-full bg-[#800020] transition-all"
+                    : "h-2 w-2 rounded-full bg-rose-200 hover:bg-rose-300 transition-all";
+                dotsContainer.appendChild(dot);
+            });
+
+            if (prevBtn) prevBtn.disabled = currentSlideIndex === 0;
+            if (nextBtn) nextBtn.disabled = currentSlideIndex === SCHEDULE_TEMPLATE.length - 1;
+        }
+
+        function goToSlide(index) {
+            if (index < 0 || index >= SCHEDULE_TEMPLATE.length) return;
+            currentSlideIndex = index;
+            lastFocusedInput = null;
+            renderMonthView();
+        }
+
+        function prevSlide() {
+            if (currentSlideIndex > 0) {
+                goToSlide(currentSlideIndex - 1);
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlideIndex < SCHEDULE_TEMPLATE.length - 1) {
+                goToSlide(currentSlideIndex + 1);
+            }
+        }
+
+        function setupSwipeListeners() {
+            const wrapper = document.getElementById("scheduleSliderWrapper");
+            if (!wrapper) return;
+
+            wrapper.addEventListener("touchstart", (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            wrapper.addEventListener("touchend", (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                // Abaikan jika user sedang menyentuh input/textarea
+                if (Math.abs(diff) > 55) {
+                    if (diff > 0) {
+                        nextSlide();
+                    } else {
+                        prevSlide();
+                    }
+                }
+            }, { passive: true });
+        }
+
+        function renderMonthView() {
+            const monthTitle = getFormattedMonthTitle();
+            document.getElementById("currentMonthDisplay").textContent = monthTitle;
+            const printTitle = document.getElementById("printMonthTitle");
+            if (printTitle) printTitle.textContent = monthTitle;
+
+            renderSlideControls();
+
+            const key = getMonthKey();
+            if (!allSchedules[key]) {
+                allSchedules[key] = {};
+            }
+            const monthData = allSchedules[key];
+
+            const container = document.getElementById("scheduleContainer");
+            container.innerHTML = "";
+
+            SCHEDULE_TEMPLATE.forEach((section, idx) => {
+                const isActiveSlide = idx === currentSlideIndex;
+                const card = document.createElement("div");
+                // Papar hanya slide aktif di skrin, tetapi papar semua ketika cetak (print)
+                card.className = `slide-card bg-white rounded-xl border border-rose-200/80 overflow-hidden shadow-2xs ${isActiveSlide ? 'block' : 'hidden print:block'}`;
+
+                // Card Header
+                const cardHeader = document.createElement("div");
+                cardHeader.className = "px-4 py-3.5 flex items-center justify-between bg-rose-50/50 border-b border-rose-100";
+                cardHeader.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-base leading-none">${section.icon}</span>
+                        <div>
+                            <h2 class="font-semibold text-[#66001a] text-sm tracking-tight">${section.title}</h2>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-[#800020] no-print">
+                        ${idx + 1} / ${SCHEDULE_TEMPLATE.length}
+                    </span>
+                `;
+
+                // Content Body
+                const body = document.createElement("div");
+                body.className = "px-4 pb-4 pt-3 space-y-2.5";
+
+                section.fields.forEach(field => {
+                    const row = document.createElement("div");
+                    const val = monthData[field.id] || "";
+
+                    if (field.type === "textarea") {
+                        row.className = "pt-2 space-y-1.5";
+                        row.innerHTML = `
+                            <label class="block text-xs font-medium text-rose-800/80">${field.label}</label>
+                            <textarea
+                                data-field-id="${field.id}"
+                                rows="2"
+                                placeholder="${field.placeholder || 'Tambah nota...'}"
+                                class="w-full px-3 py-2 rounded-lg bg-rose-50/40 border border-rose-200/80 text-xs text-[#4a0d16] focus:bg-white focus:outline-none focus:border-[#800020] transition"
+                            >${val}</textarea>
+                        `;
+                    } else {
+                        row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 py-1";
+                        row.innerHTML = `
+                            <label class="text-xs font-medium text-[#66001a]/90 sm:w-2/5 shrink-0">${field.label}</label>
+                            <input
+                                type="text"
+                                data-field-id="${field.id}"
+                                value="${val.replace(/"/g, '&quot;')}"
+                                placeholder="-"
+                                class="w-full sm:w-3/5 px-3 py-1.5 rounded-lg bg-rose-50/40 border border-rose-200/80 text-xs font-medium text-[#4a0d16] focus:bg-white focus:outline-none focus:border-[#800020] transition"
+                            />
+                        `;
+                    }
+
+                    const inputEl = row.querySelector("input, textarea");
+                    inputEl.addEventListener("focus", () => {
+                        lastFocusedInput = inputEl;
+                    });
+                    inputEl.addEventListener("input", (e) => {
+                        handleFieldChange(field.id, e.target.value);
+                    });
+
+                    body.appendChild(row);
+                });
+
+                // Footer Next / Prev Slide Buttons inside card
+                const cardFooter = document.createElement("div");
+                cardFooter.className = "px-4 py-3 bg-rose-50/30 border-t border-rose-100 flex items-center justify-between no-print";
+                const prevName = idx > 0 ? SCHEDULE_TEMPLATE[idx - 1].title.replace("Jadual ", "") : "";
+                const nextName = idx < SCHEDULE_TEMPLATE.length - 1 ? SCHEDULE_TEMPLATE[idx + 1].title.replace("Jadual ", "") : "";
+
+                cardFooter.innerHTML = `
+                    ${idx > 0
+                        ? `<button type="button" onclick="prevSlide()" class="text-xs font-medium text-[#800020] hover:text-[#66001a] flex items-center gap-1 py-1 px-2 rounded-lg hover:bg-rose-100/60 transition"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> ${prevName}</button>`
+                        : `<span></span>`
+                    }
+                    ${idx < SCHEDULE_TEMPLATE.length - 1
+                        ? `<button type="button" onclick="nextSlide()" class="text-xs font-medium text-white bg-[#800020] hover:bg-[#66001a] flex items-center gap-1.5 py-1.5 px-3 rounded-lg transition">Seterusnya: ${nextName} <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>`
+                        : `<button type="button" onclick="goToSlide(0)" class="text-xs font-medium text-[#800020] hover:text-[#66001a] flex items-center gap-1 py-1 px-2 rounded-lg hover:bg-rose-100/60 transition"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Kembali ke 1</button>`
+                    }
+                `;
+
+                card.appendChild(cardHeader);
+                card.appendChild(body);
+                card.appendChild(cardFooter);
+                container.appendChild(card);
+            });
+
+            lucide.createIcons();
+            updateStatusBadge(false);
+        }
+
+        function handleFieldChange(fieldId, value) {
+            const key = getMonthKey();
+            if (!allSchedules[key]) {
+                allSchedules[key] = {};
+            }
+            allSchedules[key][fieldId] = value;
+            localStorage.setItem(STORAGE_KEY_SCHEDULES, JSON.stringify(allSchedules));
+            updateStatusBadge(true);
+        }
+
+        function saveCurrentSchedule(showNotification = true) {
+            localStorage.setItem(STORAGE_KEY_SCHEDULES, JSON.stringify(allSchedules));
+            localStorage.setItem(STORAGE_KEY_STAFF, JSON.stringify(staffList));
+            updateStatusBadge(false);
+            if (showNotification) {
+                showToast(`Jadual ${getFormattedMonthTitle()} berjaya disimpan!`);
+            }
+            if (sheetsWebhookUrl) {
+                sendToGoogleSheets(getMonthKey(), showNotification);
+            }
+        }
+
+        // --- FUNGSI INTEGRASI GOOGLE SHEETS ---
+        function updateSheetsIndicator() {
+            const dot = document.getElementById("sheetsDot");
+            if (dot) {
+                dot.className = sheetsWebhookUrl
+                    ? "w-1.5 h-1.5 rounded-full bg-emerald-500"
+                    : "w-1.5 h-1.5 rounded-full bg-zinc-300";
+            }
+        }
+
+        function openSheetsModal() {
+            document.getElementById("sheetsUrlInput").value = sheetsWebhookUrl;
+            document.getElementById("appsScriptCode").value = APPS_SCRIPT_TEMPLATE;
+            document.getElementById("sheetsModal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeSheetsModal() {
+            document.getElementById("sheetsModal").classList.add("hidden");
+        }
+
+        function copyAppsScriptCode() {
+            const textarea = document.getElementById("appsScriptCode");
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand("copy");
+                showToast("Kod Google Apps Script berjaya disalin!");
+            } catch (err) {
+                showToast("Gagal menyalin kod. Sila salin secara manual.");
+            }
+        }
+
+        function saveSheetsUrl() {
+            const url = document.getElementById("sheetsUrlInput").value.trim();
+            if (url && !url.startsWith("https://script.google.com/")) {
+                showToast("Sila masukkan Web App URL Google Apps Script yang sah.");
+                return;
+            }
+            sheetsWebhookUrl = url;
+            localStorage.setItem(STORAGE_KEY_SHEETS_URL, sheetsWebhookUrl);
+            updateSheetsIndicator();
+            if (sheetsWebhookUrl) {
+                showToast("URL Google Sheets disimpan! Menyegerakkan data...");
+                syncFromGoogleSheets(false);
+            } else {
+                showToast("Sambungan Google Sheets telah diputuskan.");
+            }
+        }
+
+        function buildRowsForMonth(monthKey) {
+            const data = allSchedules[monthKey] || {};
+            const rows = [];
+            SCHEDULE_TEMPLATE.forEach(section => {
+                section.fields.forEach(field => {
+                    rows.push({
+                        section: section.title,
+                        task: field.label,
+                        staff: (data[field.id] || "").trim() || "-"
+                    });
+                });
+            });
+            return rows;
+        }
+
+        async function sendToGoogleSheets(monthKey, showNotification = true) {
+            if (!sheetsWebhookUrl) return;
+
+            const [y, m] = monthKey.split("-").map(Number);
+            const payload = {
+                monthKey: monthKey,
+                monthTitle: getFormattedMonthTitle(y, m),
+                rows: buildRowsForMonth(monthKey),
+                allSchedules: allSchedules,
+                staffList: staffList
+            };
+
+            try {
+                await fetch(sheetsWebhookUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                if (showNotification) {
+                    showToast(`Disimpan & dihantar ke Google Sheets!`);
+                }
+            } catch (error) {
+                console.error("Ralat Google Sheets:", error);
+                if (showNotification) {
+                    showToast("Disimpan secara lokal, tetapi gagal sambung ke Google Sheets.");
+                }
+            }
+        }
+
+        async function pushAllToGoogleSheets() {
+            if (!sheetsWebhookUrl) {
+                showToast("Sila masukkan & simpan URL Google Sheets dahulu.");
+                return;
+            }
+            const keys = Object.keys(allSchedules);
+            if (keys.length === 0) {
+                await sendToGoogleSheets(getMonthKey(), true);
+                return;
+            }
+            showToast("Menghantar semua jadual ke Google Sheets...");
+            for (const key of keys) {
+                await sendToGoogleSheets(key, false);
+            }
+            showToast("Semua jadual bulanan telah dihantar ke Google Sheets!");
+        }
+
+        async function syncFromGoogleSheets(silent = false) {
+            if (!sheetsWebhookUrl) {
+                if (!silent) showToast("Sila masukkan URL Google Sheets dahulu.");
+                return;
+            }
+
+            try {
+                if (!silent) showToast("Menarik data dari Google Sheets...");
+                const response = await fetch(sheetsWebhookUrl);
+                const result = await response.json();
+
+                if (result && result.status === "ok" && result.data) {
+                    if (result.data.schedules && Object.keys(result.data.schedules).length > 0) {
+                        allSchedules = result.data.schedules;
+                        localStorage.setItem(STORAGE_KEY_SCHEDULES, JSON.stringify(allSchedules));
+                    }
+                    if (Array.isArray(result.data.staff) && result.data.staff.length > 0) {
+                        staffList = result.data.staff;
+                        localStorage.setItem(STORAGE_KEY_STAFF, JSON.stringify(staffList));
+                        renderStaffQuickChips();
+                    }
+                    renderMonthView();
+                    if (!silent) showToast("Data berjaya disegerakkan dari Google Sheets!");
+                } else if (!silent) {
+                    showToast("Tiada data dijumpai dalam Google Sheets lagi.");
+                }
+            } catch (error) {
+                console.error("Ralat tarik data Sheets:", error);
+                if (!silent) showToast("Gagal menarik data. Pastikan akses Web App diset kepada 'Anyone'.");
+            }
+        }
+
+        function updateStatusBadge(unsaved) {
+            hasUnsavedChanges = unsaved;
+            const badge = document.getElementById("statusBadge");
+            if (unsaved) {
+                badge.className = "text-[11px] text-amber-600 flex items-center justify-center gap-1.5 mt-0.5";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Auto-simpan`;
+            } else {
+                badge.className = "text-[11px] text-rose-700/70 flex items-center justify-center gap-1.5 mt-0.5";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Tersimpan`;
+            }
+        }
+
+        function changeMonth(delta) {
+            currentMonth += delta;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            lastFocusedInput = null;
+            renderMonthView();
+        }
+
+        // --- 6. FUNGSI TUKAR BULAN / SALIN / AUTO-GILIR ---
+        function copyFromPreviousMonth() {
+            let prevMonth = currentMonth - 1;
+            let prevYear = currentYear;
+            if (prevMonth < 0) {
+                prevMonth = 11;
+                prevYear--;
+            }
+
+            const prevKey = getMonthKey(prevYear, prevMonth);
+            const prevData = allSchedules[prevKey];
+
+            if (!prevData || Object.keys(prevData).length === 0) {
+                showToast(`Tiada data jadual dijumpai untuk ${getFormattedMonthTitle(prevYear, prevMonth)}.`);
+                return;
+            }
+
+            openConfirmModal(
+                "Salin Jadual Bulan Lepas",
+                `Adakah anda mahu menyalin semua susunan staf dari ${getFormattedMonthTitle(prevYear, prevMonth)} ke ${getFormattedMonthTitle()}? Data sedia ada bulan ini akan diganti.`,
+                () => {
+                    const currentKey = getMonthKey();
+                    allSchedules[currentKey] = JSON.parse(JSON.stringify(prevData));
+                    saveCurrentSchedule(false);
+                    renderMonthView();
+                    showToast(`Jadual berjaya disalin dari ${getFormattedMonthTitle(prevYear, prevMonth)}!`);
+                }
+            );
+        }
+
+        function rotateStaffPrompt() {
+            const currentKey = getMonthKey();
+            const currentData = allSchedules[currentKey];
+
+            if (!currentData || Object.keys(currentData).length === 0) {
+                showToast("Sila isi atau salin jadual bulan lepas dahulu sebelum menggunakan Auto-Gilir.");
+                return;
+            }
+
+            if (staffList.length < 2) {
+                showToast("Perlukan sekurang-kurangnya 2 orang staf untuk fungsi gilir.");
+                return;
+            }
+
+            openConfirmModal(
+                "Auto-Gilir Tugasan Staf",
+                "Sistem akan menganjakkan giliran nama staf ke orang seterusnya dalam senarai untuk semua tugasan bulan ini. Teruskan?",
+                () => {
+                    const rotatedData = {};
+                    // Bina peta pertukaran (Staf A -> Staf B, Staf B -> Staf C, ...)
+                    const shiftMap = {};
+                    staffList.forEach((name, idx) => {
+                        const nextStaff = staffList[(idx + 1) % staffList.length];
+                        shiftMap[name.toLowerCase()] = nextStaff;
+                    });
+                    // Sokong nama panggilan "Zu" untuk "Zulaikha" jika ada
+                    if (shiftMap["zulaikha"]) {
+                        shiftMap["zu"] = shiftMap["zulaikha"];
+                    }
+
+                    // Regex padanan nama tepat (case-insensitive)
+                    const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    const keys = Object.keys(shiftMap).sort((a, b) => b.length - a.length);
+                    const pattern = new RegExp(`\\b(${keys.map(escapeRegExp).join('|')})\\b`, 'gi');
+
+                    Object.keys(currentData).forEach(fieldId => {
+                        const val = currentData[fieldId];
+                        if (typeof val === "string" && !fieldId.endsWith("_nota") && !fieldId.endsWith("_time")) {
+                            rotatedData[fieldId] = val.replace(pattern, (matched) => {
+                                return shiftMap[matched.toLowerCase()] || matched;
+                            });
+                        } else {
+                            rotatedData[fieldId] = val;
+                        }
+                    });
+
+                    allSchedules[currentKey] = rotatedData;
+                    saveCurrentSchedule(false);
+                    renderMonthView();
+                    showToast("Giliran staf telah berjaya dikemaskini!");
+                }
+            );
+        }
+
+        function clearCurrentMonthPrompt() {
+            openConfirmModal(
+                "Kosongkan Jadual Bulan Ini",
+                `Adakah anda pasti mahu memadam semua nama dan catatan dalam jadual ${getFormattedMonthTitle()}?`,
+                () => {
+                    const currentKey = getMonthKey();
+                    allSchedules[currentKey] = {};
+                    saveCurrentSchedule(false);
+                    renderMonthView();
+                    showToast(`Jadual ${getFormattedMonthTitle()} telah dikosongkan.`);
+                }
+            );
+        }
+
+        // --- 7. PENGURUSAN STAF & QUICK CHIPS ---
+        function renderStaffQuickChips() {
+            const container = document.getElementById("staffQuickChips");
+            container.innerHTML = "";
+
+            staffList.forEach(name => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "px-2.5 py-1 rounded-md bg-rose-100/70 hover:bg-rose-200/80 active:bg-rose-300/70 text-[#66001a] border border-rose-200/50 text-xs font-medium transition";
+                btn.textContent = name;
+                btn.onclick = () => insertStaffToFocusedInput(name);
+                container.appendChild(btn);
+            });
+        }
+
+        function insertStaffToFocusedInput(staffName) {
+            if (!lastFocusedInput || !document.body.contains(lastFocusedInput)) {
+                showToast("Klik mana-mana kotak tugasan dahulu sebelum pilih nama staf.");
+                return;
+            }
+
+            const currentVal = lastFocusedInput.value.trim();
+            if (!currentVal) {
+                lastFocusedInput.value = staffName;
+            } else if (!currentVal.toLowerCase().includes(staffName.toLowerCase())) {
+                // Tambah dengan pemisah '&' atau ',' secara kemas
+                const separator = currentVal.includes("&") || currentVal.includes(",") ? ", " : " & ";
+                lastFocusedInput.value = currentVal + separator + staffName;
+            } else {
+                showToast(`${staffName} sudah ada dalam kotak ini.`);
+                return;
+            }
+
+            lastFocusedInput.focus();
+            const fieldId = lastFocusedInput.dataset.fieldId;
+            if (fieldId) {
+                handleFieldChange(fieldId, lastFocusedInput.value);
+            }
+        }
+
+        function openStaffModal() {
+            renderStaffModalList();
+            document.getElementById("staffModal").classList.remove("hidden");
+        }
+
+        function closeStaffModal() {
+            document.getElementById("staffModal").classList.add("hidden");
+            renderStaffQuickChips();
+        }
+
+        function renderStaffModalList() {
+            const list = document.getElementById("staffListContainer");
+            list.innerHTML = "";
+
+            staffList.forEach((name, index) => {
+                const item = document.createElement("div");
+                item.className = "flex items-center justify-between px-3 py-2 bg-white hover:bg-rose-50/40 transition";
+                item.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xs text-rose-400 w-4">${index + 1}.</span>
+                        <span class="text-sm font-medium text-[#4a0d16]">${name}</span>
+                    </div>
+                    <button type="button" onclick="removeStaff(${index})" class="p-1 text-rose-400 hover:text-[#800020] rounded transition" title="Buang Staf">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+            lucide.createIcons();
+        }
+
+        function addNewStaff(e) {
+            e.preventDefault();
+            const input = document.getElementById("newStaffInput");
+            const name = input.value.trim();
+            if (!name) return;
+
+            if (staffList.some(s => s.toLowerCase() === name.toLowerCase())) {
+                showToast("Nama staf ini sudah wujud dalam senarai.");
+                return;
+            }
+
+            staffList.push(name);
+            localStorage.setItem(STORAGE_KEY_STAFF, JSON.stringify(staffList));
+            input.value = "";
+            renderStaffModalList();
+            renderStaffQuickChips();
+            saveCurrentSchedule(false);
+            showToast(`Staf "${name}" berjaya ditambah!`);
+        }
+
+        function removeStaff(index) {
+            const removed = staffList.splice(index, 1);
+            const removedName = removed[0];
+            localStorage.setItem(STORAGE_KEY_STAFF, JSON.stringify(staffList));
+
+            // Turut bersihkan nama staf yang dibuang daripada kotak tugasan bulan semasa
+            const currentKey = getMonthKey();
+            if (allSchedules[currentKey] && removedName) {
+                const escapeRegExp = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const nameRegex = new RegExp(`\\b${escapeRegExp(removedName)}\\b`, 'gi');
+                Object.keys(allSchedules[currentKey]).forEach(fieldId => {
+                    const val = allSchedules[currentKey][fieldId];
+                    if (typeof val === "string" && !fieldId.endsWith("_nota")) {
+                        let cleaned = val
+                            .replace(nameRegex, "")
+                            .replace(/\s*[&,\/]\s*(?=[&,\/]|$)/g, "")
+                            .replace(/^\s*[&,\/]\s*|\s*[&,\/]\s*$/g, "")
+                            .replace(/\s{2,}/g, " ")
+                            .trim();
+                        allSchedules[currentKey][fieldId] = cleaned;
+                    }
+                });
+                renderMonthView();
+            }
+
+            renderStaffModalList();
+            renderStaffQuickChips();
+            saveCurrentSchedule(false);
+            showToast(`Staf "${removedName}" telah dibuang.`);
+        }
+
+        // --- 8. KONGSI WHATSAPP & CETAK ---
+        function generateWhatsAppText() {
+            const monthTitle = getFormattedMonthTitle().toUpperCase();
+            const key = getMonthKey();
+            const data = allSchedules[key] || {};
+
+            let text = `*JADUAL KERJA BULANAN STAFF AL-FAQEH KIDZ VP*\n`;
+            text += `📅 *BULAN: ${monthTitle}*\n`;
+            text += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+            SCHEDULE_TEMPLATE.forEach(section => {
+                text += `${section.icon} *${section.title.toUpperCase()}*\n`;
+                section.fields.forEach(field => {
+                    const val = (data[field.id] || "").trim();
+                    if (val) {
+                        if (field.type === "textarea") {
+                            text += `📝 _${field.label}:_ ${val}\n`;
+                        } else {
+                            text += `• ${field.label}: *${val}*\n`;
+                        }
+                    } else if (field.type !== "textarea") {
+                        text += `• ${field.label}: -\n`;
+                    }
+                });
+                text += `\n`;
+            });
+
+            return text.trim();
+        }
+
+        function openShareModal() {
+            document.getElementById("whatsappPreview").value = generateWhatsAppText();
+            document.getElementById("shareModal").classList.remove("hidden");
+        }
+
+        function closeShareModal() {
+            document.getElementById("shareModal").classList.add("hidden");
+        }
+
+        function copyWhatsAppText() {
+            const textarea = document.getElementById("whatsappPreview");
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand("copy");
+                showToast("Teks jadual berjaya disalin untuk WhatsApp!");
+            } catch (err) {
+                showToast("Gagal menyalin teks. Sila salin secara manual.");
+            }
+        }
+
+        // --- 9. MODAL PENGESAHAN & TOAST ---
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById("confirmTitle").textContent = title;
+            document.getElementById("confirmMessage").textContent = message;
+            const yesBtn = document.getElementById("confirmYesBtn");
+            yesBtn.onclick = () => {
+                closeConfirmModal();
+                if (typeof onConfirm === "function") {
+                    onConfirm();
+                }
+            };
+            document.getElementById("confirmModal").classList.remove("hidden");
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("confirmModal").classList.add("hidden");
+        }
+
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const toastMessage = document.getElementById("toastMessage");
+            toastMessage.textContent = message;
+            toast.classList.remove("opacity-0", "pointer-events-none");
+            toast.classList.add("opacity-100");
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100");
+                toast.classList.add("opacity-0", "pointer-events-none");
+            }, 3000);
+        }
+
+        // Mulakan aplikasi selepas halaman dimuatkan sepenuhnya
+        window.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+</html>
